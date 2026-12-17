@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcela Barrionuevo QA</title>
+<meta name="claude:search" content="A personal portfolio page for a senior QA engineer. Visitors read a summary, see a stylized test run of career highlights, browse services, projects, experience, skills by category and certifications, and copy the contact email. Light map-like palette with deep ink and a magenta accent. Also known as a QA resume site, tester portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f2f5);--soft:light-dark(#46606c,#a9c0c9);
+--sea:light-dark(#bfe3ee,#123341);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#d6127e,#ff4fa8);
+--panel:light-dark(#13242e,#07141a);--line:light-dark(#d9dccb,#22404d);--card:light-dark(#ffffff,#11262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);overflow-x:auto}
+nav b{flex:none;margin-right:10px;font-size:16px}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--sea);color:var(--ink)}
+/* hero */
+.hero{background:var(--sea);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero h1{font-size:clamp(40px,6vw,64px);margin:6px 0 14px}
+.role{font-size:clamp(19px,2.2vw,23px);font-weight:600;margin-bottom:10px}
+.where{color:var(--soft);margin-bottom:22px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px Overpass,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.mail{display:block;margin-top:12px;color:var(--soft);font-size:15px}
+#copied{color:var(--mag);font-weight:600}
+/* test run picture */
+.run{background:var(--panel);color:#e9f2f5;border-radius:16px;box-shadow:0 24px 0 -8px color-mix(in srgb,var(--ink) 25%,transparent);overflow:hidden;font-family:"Overpass Mono",ui-monospace,monospace;font-size:14.5px;position:relative;z-index:1}
+.run .top{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#1d3644}
+.run .top i{width:11px;height:11px;border-radius:50%;background:#4c6876}
+.run .top i:first-child{background:#ff5f7e}.run .top i:nth-child(2){background:#f2c14e}.run .top i:nth-child(3){background:#35c47c}
+.run .top span{margin-left:10px;color:#a9c0c9;font-size:13px}
+.run ol{list-style:none;margin:0;padding:14px 16px 6px}
+.run li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px dashed #27424f;align-items:start}
+.run li:last-child{border:0}
+.run svg{width:18px;height:18px;margin-top:2px}
+.run em{font-style:normal;color:#8fb3c1;font-size:13px;white-space:nowrap}
+.run .sum{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 16px 16px;background:#0f2530;color:#a9c0c9;font-size:13.5px}
+.run .sum b{color:#35c47c}
+.run .bar{height:6px;background:#35c47c;transform-origin:left;animation:fill 1.6s ease-out}
+@keyframes fill{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.run .bar{animation:none}html{scroll-behavior:auto}}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.figs div{padding:18px 16px 4px 0;border-right:1px solid var(--line);padding-left:16px}
+.figs div:first-child{padding-left:0}.figs div:last-child{border:0}
+.figs strong{display:block;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1;color:var(--brown)}
+.figs span{color:var(--soft);font-size:15px}
+/* services */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.svc p{color:var(--soft);font-size:16px;margin:8px 0 0}
+.note{background:var(--card);border-left:0;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:16px;font-size:16px}
+/* projects */
+.alt{background:var(--sea)}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proj article{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.proj .dom{color:var(--brown);font-weight:600;font-size:15px;margin-bottom:6px}
+.proj p{font-size:16px;margin:10px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+/* experience */
+.job{border-top:3px solid var(--ink);padding-top:16px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.job .when{color:var(--soft);font-size:15px}
+.path{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 8px;font-size:15px}
+.path span{flex:1 1 140px;padding:10px 12px;background:var(--card);border:1px solid var(--line);margin:-1px 0 0 -1px}
+.path span b{display:block;color:var(--brown)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:800;font-size:18px;list-style:none;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);font-size:17px;flex:none}
+details[open] summary::before{content:"–";background:var(--ink);color:var(--bg)}
+details ul{margin:0 0 16px;padding-left:22px}
+details li{margin-bottom:6px;max-width:75ch}
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Overpass,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sk article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.sk article[hidden]{display:none}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;padding:0;margin:0}
+.certs li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.certs small{display:block;color:var(--soft);font-size:14px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+/* contact */
+.end{background:var(--panel);color:#e9f2f5}
+.end p{color:#c6d8df}
+.end .btn{border-color:#e9f2f5;color:#e9f2f5}
+.end .btn.main{border-color:var(--mag);color:#fff}
+.end .mail{color:#a9c0c9}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.proj,.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border:0}.figs div:nth-child(3){padding-left:0}
+.figs div:nth-child(n+3){border-top:1px solid var(--line)}.svc,.proj,.sk,.certs,.edu{grid-template-columns:minmax(0,1fr)}.run{font-size:13px}.run em{display:none}.run li{grid-template-columns:22px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<b>Marcela B.</b>
+<a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#learning">Certifications</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band">
+<svg class="contour" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+<g fill="none" stroke="#a8551b" stroke-width="1.2" opacity=".35">
+<path d="M-20 520 C200 440 320 560 520 470 S860 380 1220 460"/>
+<path d="M-20 560 C220 480 340 600 560 510 S880 420 1220 500"/>
+<path d="M-20 80 C160 140 300 40 480 110 S820 200 1220 90"/>
+<path d="M-20 40 C180 100 320 0 500 70 S840 160 1220 50"/>
+</g></svg>
+<div class="wrap">
+<div>
+<h1>Marcela Barrionuevo</h1>
+<div class="role">Senior QA Engineer · QA Lead</div>
+<p>Manual, API and database testing for international clients, with hands-on Playwright and TypeScript automation.</p>
+<div class="where">Bolivia · open to remote work · Spanish and English</div>
+<div class="links">
+<a class="btn main" href="https://www.linkedin.com/in/marcela-ines-barrionuevo-zambrana-496781198" target="_blank" rel="noopener">LinkedIn</a>
+<button class="btn" id="copy1" type="button">Copy email</button>
+</div>
+<span class="mail">chelita141@gmail.com <span id="copied" aria-live="polite"></span></span>
+</div>
+<div class="run" role="img" aria-label="A test runner window listing career highlights, all passing">
+<div class="top"><i></i><i></i><i></i><span>career.spec.ts · all checks passed</span></div>
+<div class="bar"></div>
+<ol id="checks"></ol>
+<div class="sum"><span><b id="pass">0 passed</b></span><span>0 failed</span><span>0 flaky</span></div>
+</div>
+</div>
+</header>
+
+<section id="about" class="band"><div class="wrap two">
+<div>
+<h2>About me</h2>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><strong>14+</strong><span>years in QA</span></div>
+<div><strong>5</strong><span>years as QA Lead</span></div>
+<div><strong>500+</strong><span>automated API tests in Postman</span></div>
+<div><strong>3–5</strong><span>QA people coordinated per team</span></div>
+</div>
+</div>
+<div>
+<p>I'm a QA engineer who has spent more than 14 years testing enterprise web applications for international clients. For 5 of those years I led QA teams of 3 to 5 people, planning the testing, reporting status and risks to clients and mentoring colleagues.</p>
+<p>My work has covered identity and access management, cloud networking, billing, workplace management and HR platforms. I'm strongest in test design, manual, exploratory and regression testing, API testing across REST, SOAP and GraphQL, and validating data in SQL Server, PostgreSQL and Oracle.</p>
+<p>On the automation side, I build end-to-end and API tests with Playwright and TypeScript using BDD and Gherkin, maintain large Postman suites, and run tests in GitHub Actions and GitLab CI.</p>
+<div class="note"><b>Working with AI.</b> On my most recent team I used Claude Code to build and maintain automated tests in our Playwright framework, and Claude as an assistant to set up HTML test reports for each CI run.</div>
+</div>
+</div></section>
+
+<section id="services" class="band" style="padding-top:0"><div class="wrap">
+<h2>What I can do for your team</h2>
+<div class="svc">
+<article><h3>Test strategy and manual testing</h3><p>Test plans, test cases and risk-based coverage mapped to business workflows. Functional, regression, smoke, acceptance and exploratory testing.</p></article>
+<article><h3>API and database testing</h3><p>REST, SOAP and GraphQL with Postman, Insomnia, SoapUI and cURL. Backend data checks, data integrity and test data in SQL.</p></article>
+<article><h3>Test automation</h3><p>End-to-end and API tests in Playwright with TypeScript and BDD, automated Postman collections, and test runs in CI with HTML reports.</p></article>
+<article><h3>QA leadership</h3><p>Coordinating QA teams, planning testing activities, clear status and risk reporting to clients, mentoring and knowledge transfer.</p></article>
+</div>
+</div></section>
+
+<section id="projects" class="band alt"><div class="wrap">
+<h2>Projects</h2>
+<p style="margin-bottom:22px">Client names are left out under confidentiality agreements.</p>
+<div class="proj" id="proj"></div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+<h2>Experience</h2>
+<div class="job">
+<header><h3>Staff QA Engineer · Jalasoft</h3><span class="when">January 2013 – October 2026</span></header>
+<div class="path">
+<span><b>Sep 2012</b>QA Intern</span>
+<span><b>Jan 2013</b>Full-time QA Engineer</span>
+<span><b>Until Oct 2026</b>Staff QA Engineer</span>
+<span><b>Along the way</b>5 years as QA Lead, teams of 3 to 5</span>
+</div>
+<div id="areas"></div>
+</div>
+</div></section>
+
+<section id="skills" class="band alt"><div class="wrap">
+<h2>Skills</h2>
+<div class="chips" id="chips" role="group" aria-label="Filter skills"></div>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<section id="learning" class="band"><div class="wrap">
+<h2>Certifications</h2>
+<ul class="certs" id="certs"></ul>
+<div class="edu">
+<div><h3>Licentiate Degree in Systems Engineering</h3><p style="margin:6px 0 0;color:var(--soft)">Universidad Mayor de San Simón · 2005 – 2012</p></div>
+<div><h3>Languages</h3><p style="margin:6px 0 0;color:var(--soft)">Spanish, native · English, B2 (upper-intermediate)</p></div>
+</div>
+</div></section>
+
+<section id="contact" class="band end"><div class="wrap">
+<h2>Let's work together</h2>
+<p>I'm open to remote QA roles with international teams, where deep manual testing skill and hands-on automation both count.</p>
+<div class="links" style="margin-top:18px">
+<a class="btn main" href="https://www.linkedin.com/in/marcela-ines-barrionuevo-zambrana-496781198" target="_blank" rel="noopener">Message me on LinkedIn</a>
+<button class="btn" id="copy2" type="button">Copy email</button>
+</div>
+<span class="mail">chelita141@gmail.com <span id="copied2" aria-live="polite"></span></span>
+</div></section>
+<footer><div class="wrap">Marcela Barrionuevo · Senior QA Engineer</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#35c47c"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#07141a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const checks=[
+['14+ years testing enterprise web apps','career'],
+['5 years leading QA teams of 3 to 5','leadership'],
+['500+ automated API tests in Postman','api'],
+['REST, SOAP and GraphQL services','api'],
+['Playwright + TypeScript, BDD / Gherkin','e2e'],
+['SQL Server, PostgreSQL, Oracle data checks','db'],
+['OpenID Connect, SAML and MFA flows','identity'],
+['Runs in GitHub Actions and GitLab CI','ci']];
+document.getElementById('checks').innerHTML=checks.map(([t,g])=>`<li>${tick}<span>${esc(t)}</span><em>${esc(g)}</em></li>`).join('');
+document.getElementById('pass').textContent=checks.length+' passed';
+
+const proj=[
+{d:'Identity and cloud sales',n:'Cloud infrastructure provider, Identity and Sales teams',t:'QA Engineer on the identity platform team and on the sales team of a large cloud infrastructure provider.',k:['Identity and access','Manual testing','API testing']},
+{d:'Workplace management',n:'Workplace management software company',t:'Manual QA Engineer: maintained existing tests, created new API test cases in Postman and took part in code reviews.',k:['Postman','GitHub','GitLab','Code reviews']},
+{d:'Test automation',n:'Jalasoft internal team',t:'Worked on the team’s Playwright test framework, using Claude Code to build and maintain automated tests, with HTML reports for each CI run.',k:['Playwright','TypeScript','Claude Code','CI']}];
+document.getElementById('proj').innerHTML=proj.map(p=>`<article><div class="dom">${esc(p.d)}</div><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul class="tags">${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article>`).join('');
+
+const areas=[
+['QA leadership',['Led QA for 5 years, coordinating teams of 3 to 5 QA professionals, planning testing activities and reporting status and risks directly to international clients.','Mentored team members, ran knowledge-transfer sessions and contributed to team QA practices and standards.']],
+['Test strategy and manual testing',['Designed test plans, test cases and scenarios for web applications and enterprise products, mapping coverage to business requirements and workflows.','Reviewed requirements and acceptance criteria before implementation to flag functional and data-related risks early.','Executed functional, regression, smoke, acceptance, exploratory and non-functional testing to find defects, edge cases and usability issues.','Owned the defect lifecycle, from documentation and prioritization to retesting and verification, in cross-functional Agile teams.']],
+['API, database and security testing',['Tested REST, SOAP and GraphQL services with Postman, Insomnia, SoapUI and cURL, and built and maintained more than 500 automated API tests in Postman collections and scripts.','Validated backend data and business rules in SQL Server, PostgreSQL and Oracle, including data integrity checks and test data preparation.','Tested identity and access workflows (OpenID Connect, SAML, MFA, roles and permissions), validated security fixes and checked logs for exposed sensitive data.']],
+['Test automation and CI/CD',['Developed and maintained end-to-end UI tests with Playwright and TypeScript using BDD/Gherkin, confirming stability with three consecutive runs with retries disabled.','Added API tests in Playwright alongside the Postman suites.','Ran automated test workflows in GitHub Actions and GitLab CI with HTML test reports for each run.','Took part in code reviews through GitHub pull requests and GitLab merge requests.']]];
+document.getElementById('areas').innerHTML=areas.map(([h,l],i)=>`<details${i?'':' open'}><summary>${esc(h)}</summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+
+const skills=[
+['QA','QA and test strategy','Manual, exploratory, functional, regression, smoke, acceptance and non-functional testing; risk-based testing; test planning and design; acceptance criteria review; defect management'],
+['API','API testing','REST, SOAP, GraphQL, Postman collections and scripts, Insomnia, SoapUI, cURL, API tests in Playwright'],
+['Automation','Test automation','Playwright, TypeScript, playwright-bdd, BDD, Gherkin, end-to-end testing, test maintenance, HTML test reports'],
+['Automation','CI/CD and version control','GitHub Actions, GitLab CI, Git, pull requests, merge requests, code reviews'],
+['Data','Databases and backend','SQL Server (T-SQL), PostgreSQL, Oracle, MySQL, backend validation, data integrity, test data preparation'],
+['Security','Security and identity','OpenID Connect, SAML, MFA, authentication, authorization, user management, roles and permissions, security fix validation'],
+['Tools','Tools and platforms','Jira, Confluence, TestLink, Zephyr, Linux, Windows, WSL, VMware, VirtualBox, IBM Cloud'],
+['Leadership','Leadership','QA team coordination, planning testing activities, status and risk reporting to clients, mentoring, knowledge transfer'],
+['Automation','AI-assisted work','Claude Code in a Playwright test framework; Claude as an assistant for test report setup']];
+const cats=['All',...new Set(skills.map(s=>s[0]))];
+const chips=document.getElementById('chips'),sk=document.getElementById('sk');
+chips.innerHTML=cats.map((c,i)=>`<button type="button" id="chip-${i}" data-c="${esc(c)}" aria-pressed="${i?'false':'true'}">${esc(c)}</button>`).join('');
+sk.innerHTML=skills.map(s=>`<article data-c="${esc(s[0])}"><h3>${esc(s[1])}</h3><ul class="tags">${s[2].split(/[,;] /).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+sk.querySelectorAll('article').forEach(a=>a.hidden=!(c==='All'||a.dataset.c===c));
+try{localStorage.setItem('mb-skill',c)}catch(_){}});
+try{const s=localStorage.getItem('mb-skill');const b=s&&chips.querySelector(`button[data-c="${CSS.escape(s)}"]`);if(b)b.click()}catch(_){}
+
+const certs=[
+['Playwright Power Techniques: Fast and Reliable Web Testing','Coursera · October 2026'],
+['API Validation with Postman','Coursera · October 2026'],
+['Application Security for Developers and DevOps Professionals','IBM · September 2026'],
+['Claude Code in Action; Introduction to Agent Skills; AI Fluency: Framework and Foundations','Anthropic · 2026'],
+['API Automation','Jala Foundation · 2023'],
+['T-SQL I–III','Jala Foundation · 2022–2023'],
+['Security Testing, Penetration Testing and Linux Fundamentals','Jala Foundation · 2018'],
+['Dev Fundamentals','Jala Foundation · 2016'],
+['Jalasoft Certified Quality Assurance Professional','Jalasoft · April 2014'],
+['Quality Engineer Program','Jala Foundation · 2012–2013']];
+document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<small>${esc(b)}</small></li>`).join('');
+
+const mail='chelita141@gmail.com';
+const copy=(id,out)=>document.getElementById(id).addEventListener('click',()=>{const o=document.getElementById(out);
+navigator.clipboard.writeText(mail).then(()=>{o.textContent='Copied';setTimeout(()=>o.textContent='',2500)}).catch(()=>{o.textContent='Select the address to copy it'})});
+copy('copy1','copied');copy('copy2','copied2');
+}
+</script>
+</body>
+</html>
