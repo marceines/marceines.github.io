@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marcela Barrionuevo QA</title>
-<meta name="claude:search" content="A personal portfolio page for a senior QA engineer. Visitors read a summary, see a stylized test run of career highlights, browse services, projects, experience, skills by category and certifications, and copy the contact email. Light map-like palette with deep ink and a magenta accent. Also known as a QA resume site, tester portfolio or personal homepage.">
+<title>Marcela Barrionuevo · Senior QA Engineer</title>
+<meta name="description" content="Senior QA Engineer with 14+ years of experience: manual, exploratory and API testing, plus test automation with Playwright, TypeScript and Postman. Open to remote hybrid QA roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marceines.github.io/">
+<meta property="og:title" content="Marcela Barrionuevo · Senior QA Engineer">
+<meta property="og:description" content="14+ years in QA, 5 as QA Lead. Manual, exploratory and API testing, plus Playwright and Postman automation. See my public QA portfolio.">
+<meta property="og:image" content="https://marceines.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2335c47c'/%3E%3Cpath d='M9 16.5l4.5 4.5 9.5-10' fill='none' stroke='%2307141a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
 <style>
@@ -63,6 +72,24 @@ nav a:hover,nav a:focus-visible{background:var(--sea);color:var(--ink)}
 .figs div:first-child{padding-left:0}.figs div:last-child{border:0}
 .figs strong{display:block;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1;color:var(--brown)}
 .figs span{color:var(--soft);font-size:15px}
+.figs.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.figs.pair div{padding-left:16px;border-right:1px solid var(--line)}
+.figs.pair div:nth-child(odd){padding-left:0}
+.figs.pair div:nth-child(even){border-right:0}
+.figs.pair div:nth-child(n+3){border-top:1px solid var(--line)}
+.dot{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:currentColor;margin:0 .5em;vertical-align:.25em;font-size:inherit;color:inherit;overflow:hidden;text-indent:1em;white-space:nowrap}
+.nw{white-space:nowrap}
+/* featured portfolio */
+.feature{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.feature .dom{color:var(--mag)}
+.feature h3{font-size:clamp(22px,2.6vw,28px)}
+.feature ul.facts{margin:12px 0 0;padding-left:20px;font-size:16px}
+.feature ul.facts li{margin-bottom:6px}
+.feature .links{margin-top:4px}
+.feature .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature .stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.feature .stats strong{display:block;font-size:30px;font-weight:800;line-height:1.1;color:var(--brown)}
+.feature .stats span{color:var(--soft);font-size:14px}
 /* services */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px)}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -111,7 +138,7 @@ details li{margin-bottom:6px;max-width:75ch}
 .end .btn.main{border-color:var(--mag);color:#fff}
 .end .mail{color:#a9c0c9}
 footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
-@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.proj,.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.hero .wrap,.two,.feature{grid-template-columns:minmax(0,1fr)}.proj,.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border:0}.figs div:nth-child(3){padding-left:0}
 .figs div:nth-child(n+3){border-top:1px solid var(--line)}.svc,.proj,.sk,.certs,.edu{grid-template-columns:minmax(0,1fr)}.run{font-size:13px}.run em{display:none}.run li{grid-template-columns:22px minmax(0,1fr)}}
 </style>
@@ -133,11 +160,13 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 <div class="wrap">
 <div>
 <h1>Marcela Barrionuevo</h1>
-<div class="role">Senior QA Engineer · QA Lead</div>
-<p>Manual, API and database testing for international clients, with hands-on Playwright and TypeScript automation.</p>
-<div class="where">Bolivia · open to remote work · Spanish and English</div>
+<div class="role"><span class="nw">Senior QA Engineer<span class="dot">·</span></span><span class="nw">Manual and automated testing<span class="dot">·</span></span><span class="nw">QA Lead</span></div>
+<p>A hybrid QA engineer: deep manual, exploratory and API testing, plus test automation with Playwright, TypeScript and Postman, for international clients.</p>
+<div class="where">Bolivia<span class="dot">·</span>open to remote work<span class="dot">·</span>Spanish and English</div>
 <div class="links">
 <a class="btn main" href="https://www.linkedin.com/in/marcela-ines-barrionuevo-zambrana-496781198" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/marceines" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="Marcela_Barrionuevo_CV.pdf" download>Download CV</a>
 <button class="btn" id="copy1" type="button">Copy email</button>
 </div>
 <span class="mail">chelita141@gmail.com <span id="copied" aria-live="polite"></span></span>
@@ -154,7 +183,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 <section id="about" class="band"><div class="wrap two">
 <div>
 <h2>About me</h2>
-<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="figs pair">
 <div><strong>14+</strong><span>years in QA</span></div>
 <div><strong>5</strong><span>years as QA Lead</span></div>
 <div><strong>500+</strong><span>automated API tests in Postman</span></div>
@@ -162,10 +191,10 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 </div>
 </div>
 <div>
-<p>I'm a QA engineer who has spent more than 14 years testing enterprise web applications for international clients. For 5 of those years I led QA teams of 3 to 5 people, planning the testing, reporting status and risks to clients and mentoring colleagues.</p>
+<p>I'm a QA engineer who has spent more than 14 years testing enterprise web applications for international clients. From 2018 to 2023 I led QA teams of 3 to 5 people, planning the testing, reporting status and risks to clients and mentoring colleagues.</p>
 <p>My work has covered identity and access management, cloud networking, billing, workplace management and HR platforms. I'm strongest in test design, manual, exploratory and regression testing, API testing across REST, SOAP and GraphQL, and validating data in SQL Server, PostgreSQL and Oracle.</p>
-<p>On the automation side, I build end-to-end and API tests with Playwright and TypeScript using BDD and Gherkin, maintain large Postman suites, and run tests in GitHub Actions and GitLab CI.</p>
-<div class="note"><b>Working with AI.</b> On my most recent team I used Claude Code to build and maintain automated tests in our Playwright framework, and Claude as an assistant to set up HTML test reports for each CI run.</div>
+<p>On the automation side, I have built automated API tests in Postman since 2023, more than 500 of them, and in 2026 end-to-end and API tests with Playwright and TypeScript using BDD and Gherkin, running in GitHub Actions and GitLab CI. I choose what to automate by risk: automated suites guard against regressions, while exploratory testing finds what scripts miss.</p>
+<div class="note"><b>Working with AI.</b> On my most recent team I built and maintained our Playwright tests with Claude Code as an AI pair programmer.</div>
 </div>
 </div></section>
 
@@ -181,19 +210,43 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 
 <section id="projects" class="band alt"><div class="wrap">
 <h2>Projects</h2>
-<p style="margin-bottom:22px">Client names are left out under confidentiality agreements.</p>
+<article class="feature">
+<div>
+<div class="dom">Public portfolio<span class="dot">·</span>see how I work</div>
+<h3>QA portfolio: manual testing and Playwright automation</h3>
+<p style="margin-top:10px">Real QA work on two public practice apps, a web shop and a REST API, that anyone can read and run.</p>
+<ul class="facts">
+<li>A risk-based test plan, 26 test cases and a test run in Firefox, Chrome and Edge</li>
+<li>5 bug reports with steps, evidence and impact, including a checkout that accepts blank customer data</li>
+<li>A test run summary with a release recommendation based on the plan's exit criteria</li>
+<li>UI and API tests with Playwright, TypeScript and playwright-bdd, running in GitHub Actions</li>
+</ul>
+<div class="links">
+<a class="btn main" href="https://github.com/marceines/qa-portfolio-playwright" target="_blank" rel="noopener">View on GitHub</a>
+<a class="btn" href="https://github.com/marceines/qa-portfolio-playwright/blob/main/manual-testing/test-run-summary.md" target="_blank" rel="noopener">Test run summary</a>
+<a class="btn" href="https://github.com/marceines/qa-portfolio-playwright/tree/main/manual-testing/bug-reports" target="_blank" rel="noopener">Bug reports</a>
+</div>
+</div>
+<div class="stats">
+<div><strong>26</strong><span>test cases</span></div>
+<div><strong>5</strong><span>bugs reported</span></div>
+<div><strong>3</strong><span>browsers</span></div>
+<div><strong>12</strong><span>automated tests passing in CI</span></div>
+</div>
+</article>
+<p style="margin-bottom:22px">Client projects. Client names are left out under confidentiality agreements.</p>
 <div class="proj" id="proj"></div>
 </div></section>
 
 <section id="experience" class="band"><div class="wrap">
 <h2>Experience</h2>
 <div class="job">
-<header><h3>Staff QA Engineer · Jalasoft</h3><span class="when">January 2013 – October 2026</span></header>
+<header><h3>Staff QA Engineer<span class="dot">·</span>Jalasoft</h3><span class="when">January 2013 – October 2026</span></header>
 <div class="path">
 <span><b>Sep 2012</b>QA Intern</span>
 <span><b>Jan 2013</b>Full-time QA Engineer</span>
 <span><b>Until Oct 2026</b>Staff QA Engineer</span>
-<span><b>Along the way</b>5 years as QA Lead, teams of 3 to 5</span>
+<span><b>2018 – 2023</b>QA Lead, teams of 3 to 5</span>
 </div>
 <div id="areas"></div>
 </div>
@@ -209,21 +262,22 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 <h2>Certifications</h2>
 <ul class="certs" id="certs"></ul>
 <div class="edu">
-<div><h3>Licentiate Degree in Systems Engineering</h3><p style="margin:6px 0 0;color:var(--soft)">Universidad Mayor de San Simón · 2005 – 2012</p></div>
-<div><h3>Languages</h3><p style="margin:6px 0 0;color:var(--soft)">Spanish, native · English, B2 (upper-intermediate)</p></div>
+<div><h3>Bachelor's Degree (Licenciatura) in Systems Engineering</h3><p style="margin:6px 0 0;color:var(--soft)">Universidad Mayor de San Simón<span class="dot">·</span>2005 – 2012</p></div>
+<div><h3>Languages</h3><p style="margin:6px 0 0;color:var(--soft)">Spanish, native<span class="dot">·</span>English, B2 (upper intermediate)</p></div>
 </div>
 </div></section>
 
 <section id="contact" class="band end"><div class="wrap">
 <h2>Let's work together</h2>
-<p>I'm open to remote QA roles with international teams, where deep manual testing skill and hands-on automation both count.</p>
+<p>I'm open to remote hybrid QA roles with international teams, where deep manual testing skill and hands-on automation both count.</p>
 <div class="links" style="margin-top:18px">
 <a class="btn main" href="https://www.linkedin.com/in/marcela-ines-barrionuevo-zambrana-496781198" target="_blank" rel="noopener">Message me on LinkedIn</a>
+<a class="btn" href="Marcela_Barrionuevo_CV.pdf" download>Download CV</a>
 <button class="btn" id="copy2" type="button">Copy email</button>
 </div>
 <span class="mail">chelita141@gmail.com <span id="copied2" aria-live="polite"></span></span>
 </div></section>
-<footer><div class="wrap">Marcela Barrionuevo · Senior QA Engineer</div></footer>
+<footer><div class="wrap">Marcela Barrionuevo<span class="dot">·</span>Senior QA Engineer<span class="dot">·</span><a href="https://github.com/marceines">GitHub</a></div></footer>
 
 <script>
 {
@@ -244,26 +298,26 @@ document.getElementById('pass').textContent=checks.length+' passed';
 const proj=[
 {d:'Identity and cloud sales',n:'Cloud infrastructure provider, Identity and Sales teams',t:'QA Engineer on the identity platform team and on the sales team of a large cloud infrastructure provider.',k:['Identity and access','Manual testing','API testing']},
 {d:'Workplace management',n:'Workplace management software company',t:'Manual QA Engineer: maintained existing tests, created new API test cases in Postman and took part in code reviews.',k:['Postman','GitHub','GitLab','Code reviews']},
-{d:'Test automation',n:'Jalasoft internal team',t:'Worked on the team’s Playwright test framework, using Claude Code to build and maintain automated tests, with HTML reports for each CI run.',k:['Playwright','TypeScript','Claude Code','CI']}];
+{d:'Test automation (2026)',n:'Jalasoft internal team, employee management app',t:'Built and maintained the team’s Playwright and TypeScript tests, with Claude Code as an AI pair programmer, and HTML reports for each CI run.',k:['Playwright','TypeScript','Claude Code','CI']}];
 document.getElementById('proj').innerHTML=proj.map(p=>`<article><div class="dom">${esc(p.d)}</div><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><ul class="tags">${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article>`).join('');
 
 const areas=[
-['QA leadership',['Led QA for 5 years, coordinating teams of 3 to 5 QA professionals, planning testing activities and reporting status and risks directly to international clients.','Mentored team members, ran knowledge-transfer sessions and contributed to team QA practices and standards.']],
-['Test strategy and manual testing',['Designed test plans, test cases and scenarios for web applications and enterprise products, mapping coverage to business requirements and workflows.','Reviewed requirements and acceptance criteria before implementation to flag functional and data-related risks early.','Executed functional, regression, smoke, acceptance, exploratory and non-functional testing to find defects, edge cases and usability issues.','Owned the defect lifecycle, from documentation and prioritization to retesting and verification, in cross-functional Agile teams.']],
-['API, database and security testing',['Tested REST, SOAP and GraphQL services with Postman, Insomnia, SoapUI and cURL, and built and maintained more than 500 automated API tests in Postman collections and scripts.','Validated backend data and business rules in SQL Server, PostgreSQL and Oracle, including data integrity checks and test data preparation.','Tested identity and access workflows (OpenID Connect, SAML, MFA, roles and permissions), validated security fixes and checked logs for exposed sensitive data.']],
-['Test automation and CI/CD',['Developed and maintained end-to-end UI tests with Playwright and TypeScript using BDD/Gherkin, confirming stability with three consecutive runs with retries disabled.','Added API tests in Playwright alongside the Postman suites.','Ran automated test workflows in GitHub Actions and GitLab CI with HTML test reports for each run.','Took part in code reviews through GitHub pull requests and GitLab merge requests.']]];
+['QA leadership (2018 – 2023)',['Led QA for 5 years, coordinating teams of 3 to 5 QA professionals, planning testing activities and reporting status and risks directly to international clients.','Mentored team members, ran knowledge-transfer sessions and contributed to team QA practices and standards.']],
+['Test strategy and manual testing (2012 – 2026)',['Designed test plans, test cases and scenarios for web applications and enterprise products, mapping coverage to business requirements and workflows.','Reviewed requirements and acceptance criteria before implementation to flag functional and data-related risks early.','Executed functional, regression, smoke, acceptance and exploratory testing to find defects, edge cases and usability issues.','Owned the defect lifecycle, from documentation and prioritization to retesting and verification, in cross-functional Agile teams.']],
+['API, database and security testing',['Tested REST, SOAP and GraphQL services with Postman, Insomnia, SoapUI and cURL, and since 2023 built and maintained more than 500 automated API tests in Postman collections and scripts.','Validated backend data and business rules in SQL Server, PostgreSQL and Oracle, including data integrity checks and test data preparation.','Tested identity and access workflows (OpenID Connect, SAML, MFA, roles and permissions), validated security fixes and checked logs for exposed sensitive data.']],
+['Test automation and CI/CD (2023 – 2026)',['Developed and maintained end-to-end UI tests with Playwright and TypeScript using BDD/Gherkin (2026), and ran each new test three times in a row with retries off to catch flaky tests before merging.','Added API tests in Playwright alongside the Postman suites.','Ran automated test workflows in GitHub Actions and GitLab CI with HTML test reports for each run.','Took part in code reviews through GitHub pull requests and GitLab merge requests.']]];
 document.getElementById('areas').innerHTML=areas.map(([h,l],i)=>`<details${i?'':' open'}><summary>${esc(h)}</summary><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
 
 const skills=[
-['QA','QA and test strategy','Manual, exploratory, functional, regression, smoke, acceptance and non-functional testing; risk-based testing; test planning and design; acceptance criteria review; defect management'],
+['QA','QA and test strategy','Manual, exploratory, functional, regression, smoke, acceptance testing; risk-based testing; test planning and design; acceptance criteria review; defect management'],
 ['API','API testing','REST, SOAP, GraphQL, Postman collections and scripts, Insomnia, SoapUI, cURL, API tests in Playwright'],
 ['Automation','Test automation','Playwright, TypeScript, playwright-bdd, BDD, Gherkin, end-to-end testing, test maintenance, HTML test reports'],
 ['Automation','CI/CD and version control','GitHub Actions, GitLab CI, Git, pull requests, merge requests, code reviews'],
 ['Data','Databases and backend','SQL Server (T-SQL), PostgreSQL, Oracle, MySQL, backend validation, data integrity, test data preparation'],
-['Security','Security and identity','OpenID Connect, SAML, MFA, authentication, authorization, user management, roles and permissions, security fix validation'],
+['Security','Identity and access','OpenID Connect, SAML, MFA, authentication, authorization, user management, roles and permissions, security fix validation'],
 ['Tools','Tools and platforms','Jira, Confluence, TestLink, Zephyr, Linux, Windows, WSL, VMware, VirtualBox, IBM Cloud'],
 ['Leadership','Leadership','QA team coordination, planning testing activities, status and risk reporting to clients, mentoring, knowledge transfer'],
-['Automation','AI-assisted work','Claude Code in a Playwright test framework; Claude as an assistant for test report setup']];
+['Automation','AI-assisted work','Claude Code as an AI pair programmer for Playwright tests']];
 const cats=['All',...new Set(skills.map(s=>s[0]))];
 const chips=document.getElementById('chips'),sk=document.getElementById('sk');
 chips.innerHTML=cats.map((c,i)=>`<button type="button" id="chip-${i}" data-c="${esc(c)}" aria-pressed="${i?'false':'true'}">${esc(c)}</button>`).join('');
@@ -285,7 +339,7 @@ const certs=[
 ['Dev Fundamentals','Jala Foundation · 2016'],
 ['Jalasoft Certified Quality Assurance Professional','Jalasoft · April 2014'],
 ['Quality Engineer Program','Jala Foundation · 2012–2013']];
-document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<small>${esc(b)}</small></li>`).join('');
+document.getElementById('certs').innerHTML=certs.map(([a,b])=>`<li>${esc(a)}<small>${b.split(' · ').map(esc).join('<span class="dot">·</span>')}</small></li>`).join('');
 
 const mail='chelita141@gmail.com';
 const copy=(id,out)=>document.getElementById(id).addEventListener('click',()=>{const o=document.getElementById(out);
